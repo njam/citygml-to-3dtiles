@@ -21,6 +21,13 @@ describe('SRSTranslator', async function () {
       )
     })
 
+    it('should convert compound PL-2000 / PL-KRON86-NH coordinates', () => {
+      chai.assert.deepEqual(
+        transformer.forward([500000, 459309.2094033295, 100], 'urn:ogc:def:crs,crs:EPSG::2180,crs:PL-KRON86-NH', 'WGS84'),
+        [19, 52, 100]
+      )
+    })
+
     it('should throw on unknown projection', () => {
       assert.throws(() => {
         transformer.forward([2, 3], 'XYZ123', 'WGS84')
