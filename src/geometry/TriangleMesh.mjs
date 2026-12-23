@@ -1,10 +1,9 @@
-import Cesium from 'cesium'
-import quickHull3d from 'quickhull3d'
+import { Cartesian2, Cartesian3 } from 'cesium'
+import quickHull3dModule from 'quickhull3d'
 import Triangle from './Triangle.mjs'
 import convexHull from 'convexhull-js'
 
-const Cartesian3 = Cesium.Cartesian3
-const Cartesian2 = Cesium.Cartesian2
+const quickHull3d = quickHull3dModule.default ?? quickHull3dModule
 
 class TriangleMesh {
   /**

@@ -1,59 +1,56 @@
-import chai from 'chai'
+import { assert } from 'chai'
 import TriangleMesh from './TriangleMesh.mjs'
 import Triangle from './Triangle.mjs'
-import Cesium from 'cesium'
-
-let Cartesian3 = Cesium.Cartesian3
-let Cartesian2 = Cesium.Cartesian2
+import { Cartesian2, Cartesian3 } from 'cesium'
 
 describe('TriangleMesh', async function () {
   let mesh = exampleMesh()
 
   describe('#getTriangles()', () => {
     it('should return the correct number of triangles', function () {
-      chai.assert.lengthOf(mesh.getTriangles(), 12)
+      assert.lengthOf(mesh.getTriangles(), 12)
     })
     it('should return instances of "Triangle"', function () {
-      chai.assert.instanceOf(mesh.getTriangles()[0], Triangle)
+      assert.instanceOf(mesh.getTriangles()[0], Triangle)
     })
   })
 
   describe('#getVertices()', () => {
     it('should return the correct number of vertices', function () {
-      chai.assert.lengthOf(mesh.getVertices(), 12 * 3)
+      assert.lengthOf(mesh.getVertices(), 12 * 3)
     })
     it('should return instances of "Cartesian3"', function () {
-      chai.assert.instanceOf(mesh.getVertices()[0], Cartesian3)
+      assert.instanceOf(mesh.getVertices()[0], Cartesian3)
     })
   })
 
   describe('#getVolume()', () => {
     it('should return the correct result', function () {
-      chai.assert.closeTo(mesh.getVolume(), 37.3, 0.5)
+      assert.closeTo(mesh.getVolume(), 37.3, 0.5)
     })
   })
 
   describe('#getHull()', () => {
     it('should return the correct number of triangles', function () {
-      chai.assert.lengthOf(mesh.getHull(), 12)
+      assert.lengthOf(mesh.getHull(), 12)
     })
     it('should return instances of "Triangle"', function () {
-      chai.assert.instanceOf(mesh.getHull()[0], Triangle)
+      assert.instanceOf(mesh.getHull()[0], Triangle)
     })
   })
 
   describe('#getSurfaceHull()', () => {
     it('should return the correct number of points', function () {
-      chai.assert.lengthOf(mesh.getSurfaceHull(), 6)
+      assert.lengthOf(mesh.getSurfaceHull(), 6)
     })
     it('should return instances of "Cartesian2"', function () {
-      chai.assert.instanceOf(mesh.getSurfaceHull()[0], Cartesian2)
+      assert.instanceOf(mesh.getSurfaceHull()[0], Cartesian2)
     })
   })
 
   describe('#getSurfaceArea()', () => {
     it('should return the correct result', function () {
-      chai.assert.closeTo(mesh.getSurfaceArea(), 15.0, 0.5)
+      assert.closeTo(mesh.getSurfaceArea(), 15.0, 0.5)
     })
   })
 

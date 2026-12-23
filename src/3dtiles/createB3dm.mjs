@@ -2,12 +2,7 @@
  * Based on:
  * https://github.com/AnalyticalGraphicsInc/3d-tiles-tools/blob/master/samples-generator/lib/createB3dm.js
  */
-import Cesium from 'cesium'
-
 export default createB3dm
-
-let defaultValue = Cesium.defaultValue
-let defined = Cesium.defined
 
 /**
  * Create a Batched 3D Model (b3dm) tile from a binary glTF and per-feature metadata.
@@ -57,12 +52,10 @@ function createB3dm (options) {
  * @param {Number} [byteOffset=0] The byte offset on which the buffer starts.
  * @returns {Buffer} The padded buffer.
  */
-function getBufferPadded (buffer, byteOffset) {
-  if (!defined(buffer)) {
+function getBufferPadded (buffer, byteOffset = 0) {
+  if (buffer === undefined || buffer === null) {
     return Buffer.alloc(0)
   }
-
-  byteOffset = defaultValue(byteOffset, 0)
 
   let boundary = 8
   let byteLength = buffer.length
@@ -83,12 +76,11 @@ function getBufferPadded (buffer, byteOffset) {
  * @param {Number} [byteOffset=0] The byte offset on which the buffer starts.
  * @returns {Buffer} The padded JSON buffer.
  */
-function getJsonBufferPadded (json, byteOffset) {
-  if (!defined(json)) {
+function getJsonBufferPadded (json, byteOffset = 0) {
+  if (json === undefined || json === null) {
     return Buffer.alloc(0)
   }
 
-  byteOffset = defaultValue(byteOffset, 0)
   let string = JSON.stringify(json)
 
   let boundary = 8

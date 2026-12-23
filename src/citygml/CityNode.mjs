@@ -1,5 +1,5 @@
 import xpath from 'xpath'
-import Cesium from 'cesium'
+import { Cartographic } from 'cesium'
 
 let srsCache = {}
 
@@ -140,7 +140,7 @@ class CityNode {
       point = point.map(p => parseFloat(p))
       point = point.map(p => isNaN(p) ? 0 : p)
       point = srsTranslator.forward(point, srs, 'WGS84')
-      point = Cesium.Cartographic.fromDegrees(point[0], point[1], point[2])
+      point = Cartographic.fromDegrees(point[0], point[1], point[2])
       points.push(point)
     }
     return points
@@ -151,7 +151,7 @@ class CityNode {
    */
   getTextAsCoordinatesCartesian () {
     return this.getTextAsCoordinatesCartographic().map((point) => {
-      return Cesium.Cartographic.toCartesian(point)
+      return Cartographic.toCartesian(point)
     })
   }
 
@@ -171,7 +171,7 @@ class CityNode {
    */
   getTextAsCoordinates1Cartesian () {
     let point = this.getTextAsCoordinates1Cartographic()
-    return Cesium.Cartographic.toCartesian(point)
+    return Cartographic.toCartesian(point)
   }
 
   /**
