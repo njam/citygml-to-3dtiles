@@ -25,6 +25,29 @@ describe('SRSTranslator', async function () {
         transformer.forward([2, 3], 'XYZ123', 'WGS84')
       }, /Unknown projection/)
     })
+
+    it('should resolve OGC URN and URI EPSG projection names', () => {
+      const variants = [
+        'urn:ogc:def:crs,crs:EPSG::2180,crs:PL-KRON86-NH',
+        'urn:ogc:def:crs,crs:EPSG::2180,crs:EPSG::5703',
+        'urn:ogc:def:crs:EPSG::2180',
+        'urn:ogc:def:crs:EPSG:6.12:2180',
+        'http://www.opengis.net/def/crs/EPSG/0/2180',
+        'http://www.opengis.net/gml/srs/epsg.xml#2180',
+      ]
+      for (const srs of variants) {
+        const result = transformer.forward([500000, 459309.2094033295, 100], srs, 'WGS84')
+        assert.closeTo(result[0], 19, 1e-6, srs)
+        assert.closeTo(result[1], 52, 1e-6, srs)
+        assert.equal(result[2], 100, srs)
+      }
+    })
+
+    it('should throw on unknown EPSG code in OGC URN', () => {
+      assert.throws(() => {
+        transformer.forward([2, 3], 'urn:ogc:def:crs:EPSG::99999999', 'WGS84')
+      }, /Unknown projection name: "urn:ogc:def:crs:EPSG::99999999"/)
+    })
   })
 
   describe('#constructor()', () => {
@@ -36,6 +59,13 @@ describe('SRSTranslator', async function () {
       it('should convert from custom projection', () => {
         assert.deepEqual(
           transformer.forward([195927.24, 172450.97], 'EPSG:5243', 'WGS84'),
+          [13.388888936536285, 52.5166670295793]
+        )
+      })
+
+      it('should resolve OGC URN against custom projection', () => {
+        assert.deepEqual(
+          transformer.forward([195927.24, 172450.97], 'urn:ogc:def:crs:EPSG::5243', 'WGS84'),
           [13.388888936536285, 52.5166670295793]
         )
       })
