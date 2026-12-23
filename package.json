@@ -1,7 +1,10 @@
 {
   "name": "citygml-to-3dtiles",
   "version": "0.3.0",
-  "repository": "https://github.com/njam/citygml-to-3dtiles",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/njam/citygml-to-3dtiles.git"
+  },
   "license": "Apache-2.0",
   "engines": {
     "node": ">=22.0.0"
