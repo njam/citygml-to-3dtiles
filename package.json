@@ -13,7 +13,7 @@
     "@xmldom/xmldom": "^0.9.12",
     "cesium": "^1.148.1",
     "convexhull-js": "^1.0.0",
-    "gltf-pipeline": "^1.0.7",
+    "gltf-pipeline": "^4.3.1",
     "libtess": "^1.2.2",
     "mime": "^4.1.2",
     "proj4": "^2.23.0",
