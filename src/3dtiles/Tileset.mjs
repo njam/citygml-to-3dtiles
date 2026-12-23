@@ -1,6 +1,6 @@
 import Batched3DModel from './Batched3DModel.mjs'
-import fsExtra from 'fs-extra'
-import path from 'path'
+import fs from 'node:fs/promises'
+import path from 'node:path'
 
 class Tileset {
   /**
@@ -47,8 +47,11 @@ class Tileset {
    * @returns {Promise}
    */
   async writeToFolder (folder) {
-    fsExtra.outputFile(path.join(folder, 'full.b3dm'), await this.b3dm.getBuffer())
-    fsExtra.outputFile(path.join(folder, 'tileset.json'), this.getJson('full.b3dm'))
+    await fs.mkdir(folder, { recursive: true })
+    await Promise.all([
+      fs.writeFile(path.join(folder, 'full.b3dm'), await this.b3dm.getBuffer()),
+      fs.writeFile(path.join(folder, 'tileset.json'), this.getJson('full.b3dm')),
+    ])
   }
 }
 

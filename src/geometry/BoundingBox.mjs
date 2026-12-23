@@ -1,5 +1,3 @@
-import Cesium from 'cesium'
-
 class BoundingBox {
   /**
    * @param {Cesium.Cartographic} min

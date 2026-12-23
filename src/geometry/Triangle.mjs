@@ -1,6 +1,4 @@
-import Cesium from 'cesium'
-
-const Cartesian3 = Cesium.Cartesian3
+import { Cartesian3 } from 'cesium'
 
 class Triangle {
   /**

@@ -2,14 +2,10 @@
  * Based on:
  * https://github.com/AnalyticalGraphicsInc/3d-tiles-tools/blob/master/samples-generator/lib/Mesh.js
  */
-import Cesium from 'cesium'
+import { Cartesian2, Cartesian3, defined } from 'cesium'
 import Material from './Material.mjs'
 
 export default Mesh
-
-let Cartesian3 = Cesium.Cartesian3
-let Cartesian2 = Cesium.Cartesian2
-let defined = Cesium.defined
 
 const whiteOpaqueMaterial = new Material({
   diffuse: [0.5, 0.5, 0.5, 1.0],
@@ -229,7 +225,7 @@ Mesh.fromTriangleMesh = function (triangleMesh) {
     return i
   })
   let uvs = vertices.map(vertex => {
-    return new Cesium.Cartesian2(0, 0)
+    return new Cartesian2(0, 0)
   })
 
   return new Mesh({

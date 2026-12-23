@@ -1,6 +1,5 @@
 import SRSTranslator from './SRSTranslator.mjs'
-import chai from 'chai'
-import assert from 'assert'
+import { assert } from 'chai'
 
 describe('SRSTranslator', async function () {
 
@@ -8,14 +7,14 @@ describe('SRSTranslator', async function () {
     let transformer = new SRSTranslator()
 
     it('should convert 2D coordinates', () => {
-      chai.assert.deepEqual(
+      assert.deepEqual(
         transformer.forward([683303.518, 247425.762], 'CH1903', 'WGS84'),
         [8.541602004702368, 47.37240457906726]
       )
     })
 
     it('should preserve "height" component of 3D coordinates', () => {
-      chai.assert.deepEqual(
+      assert.deepEqual(
         transformer.forward([683303.518, 247425.762, 300.4], 'CH1903', 'WGS84'),
         [8.541602004702368, 47.37240457906726, 300.4]
       )
@@ -35,7 +34,7 @@ describe('SRSTranslator', async function () {
       })
 
       it('should convert from custom projection', () => {
-        chai.assert.deepEqual(
+        assert.deepEqual(
           transformer.forward([195927.24, 172450.97], 'EPSG:5243', 'WGS84'),
           [13.388888936536285, 52.5166670295793]
         )

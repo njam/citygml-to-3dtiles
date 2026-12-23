@@ -1,4 +1,4 @@
-import Cesium from 'cesium'
+import { Cartesian3 } from 'cesium'
 import libtess from 'libtess'
 import Triangle from './Triangle.mjs'
 
@@ -30,9 +30,9 @@ class Tesselator {
     let triangles = []
     while (result.length > 0) {
       const triangle = new Triangle([
-        new Cesium.Cartesian3(result.shift(), result.shift(), result.shift()),
-        new Cesium.Cartesian3(result.shift(), result.shift(), result.shift()),
-        new Cesium.Cartesian3(result.shift(), result.shift(), result.shift()),
+        new Cartesian3(result.shift(), result.shift(), result.shift()),
+        new Cartesian3(result.shift(), result.shift(), result.shift()),
+        new Cartesian3(result.shift(), result.shift(), result.shift()),
       ])
       triangles.push(triangle)
     }

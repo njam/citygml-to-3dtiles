@@ -1,4 +1,4 @@
-import chai from 'chai'
+import { assert } from 'chai'
 import fsJetpack from 'fs-jetpack'
 import fs from 'node:fs'
 import {promisify} from 'node:util'
@@ -29,7 +29,7 @@ describe('CLI', async function () {
     })
 
     it('The tileset should have the expected content', () => {
-      chai.assert.deepEqual(tilesetJson, {
+      assert.deepEqual(tilesetJson, {
         "asset": {
           "version": "0.0",
         },
@@ -69,11 +69,11 @@ describe('CLI', async function () {
     })
 
     it('The B3DM-gltf should look reasonable', async () => {
-      chai.assert.include(b3dmParsed.gltf.toString(), 'void main(')
+      assert.include(b3dmParsed.gltf.toString(), 'void main(')
     })
 
     it('The B3DM-BatchTable should have the expected content', () => {
-      chai.assert.deepEqual(b3dmParsed.batchTable, {
+      assert.deepEqual(b3dmParsed.batchTable, {
         'id': ['0', '1', '2', '3'],
         'GID': ['z41ac39cc00001bb7', 'z45b11a6a00002f9e', 'z41ac39cc00001a71', 'z46f29566000001f7'],
         'EGID': ['302040712', '2372759', '302040570', '140715'],
@@ -105,7 +105,7 @@ describe('CLI', async function () {
     })
 
     it('The tileset should have the expected region', () => {
-      chai.assert.deepEqual(tilesetJson['root']['boundingVolume']['region'], [
+      assert.deepEqual(tilesetJson['root']['boundingVolume']['region'], [
         -0.8846020828104612,
         1.5515922059263958,
         -0.8845940828005763,
@@ -116,11 +116,11 @@ describe('CLI', async function () {
     })
 
     it('The B3DM-gltf should look reasonable', async () => {
-      chai.assert.include(b3dmParsed.gltf.toString(), 'void main(')
+      assert.include(b3dmParsed.gltf.toString(), 'void main(')
     })
 
     it('The B3DM-BatchTable should have the expected content', () => {
-      chai.assert.deepEqual(b3dmParsed.batchTable, {
+      assert.deepEqual(b3dmParsed.batchTable, {
           'id': ['0'],
           'Bauweise': ['Massivbau'],
           'Anzahl der Eingänge': [3],
@@ -155,7 +155,7 @@ describe('CLI', async function () {
     })
 
     it('The tileset should have the expected region', () => {
-      chai.assert.deepEqual(tilesetJson['root']['boundingVolume']['region'], [
+      assert.deepEqual(tilesetJson['root']['boundingVolume']['region'], [
         0.07601011853885127,
         0.9075773939506161,
         0.07648148496824216,
@@ -166,11 +166,11 @@ describe('CLI', async function () {
     })
 
     it('The B3DM-gltf should look reasonable', async () => {
-      chai.assert.include(b3dmParsed.gltf.toString(), 'void main(')
+      assert.include(b3dmParsed.gltf.toString(), 'void main(')
     })
 
     it('The B3DM-BatchTable should have the expected content', () => {
-      chai.assert.deepEqual(b3dmParsed.batchTable, {
+      assert.deepEqual(b3dmParsed.batchTable, {
           'id': ['0', '1', '2'],
         }
       )

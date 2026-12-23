@@ -29,7 +29,7 @@ Usage
 
 ### CLI Script
 The library provides an executable to convert files on the command line.
-1. Make sure you have NodeJS version 13+ installed!
+1. Make sure you have NodeJS version 22+ installed!
 ```
 node --version
 ```

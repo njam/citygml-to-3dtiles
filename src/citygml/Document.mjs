@@ -1,8 +1,8 @@
-import xmldom from 'xmldom'
+import { DOMParser } from '@xmldom/xmldom'
 import CityModel from './CityModel.mjs'
 import CityNode from './CityNode.mjs'
 import SRSTranslator from './SRSTranslator.mjs'
-import fs from 'fs'
+import fs from 'node:fs'
 
 class Document {
 
@@ -41,12 +41,9 @@ class Document {
       srsTranslator = new SRSTranslator()
     }
     let data = fs.readFileSync(path, 'utf8')
-    let domParser = new xmldom.DOMParser({
-      locator: {
-        systemId: path,
-      },
-    })
-    let dom = domParser.parseFromString(data)
+    let domParser = new DOMParser()
+    let dom = domParser.parseFromString(data, 'text/xml')
+    dom.documentURI = path
     return new Document(dom, srsTranslator)
   }
 

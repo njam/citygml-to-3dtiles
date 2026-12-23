@@ -2,19 +2,17 @@
  * Based on:
  * https://github.com/AnalyticalGraphicsInc/3d-tiles-tools/blob/master/samples-generator/lib/createGltf.js
  */
-import Cesium from 'cesium'
-import fsExtra from 'fs-extra'
+import { Cartesian3 } from 'cesium'
+import fs from 'node:fs/promises'
 import gltfPipeline from 'gltf-pipeline'
 import mime from 'mime'
-import path from 'path'
-import Promise from 'bluebird'
+import path from 'node:path'
 
 export default createGltf
 
-let Cartesian3 = Cesium.Cartesian3
-let combine = Cesium.combine
-
-let defaultValue = Cesium.defaultValue
+function defaultValue (a, b) {
+  return a !== undefined ? a : b
+}
 let addPipelineExtras = gltfPipeline.addPipelineExtras
 let getBinaryGltf = gltfPipeline.getBinaryGltf
 let loadGltfUris = gltfPipeline.loadGltfUris
@@ -291,7 +289,7 @@ function createGltf (options) {
     }
   }
 
-  let accessors = combine(vertexAccessors, indexAccessors)
+  let accessors = { ...vertexAccessors, ...indexAccessors }
 
   let gltf = {
     accessors: accessors,
@@ -389,7 +387,7 @@ function getLoadImageFunction (image) {
   return function () {
     let imagePath = image.uri
     let extension = path.extname(imagePath)
-    return fsExtra.readFile(imagePath)
+    return fs.readFile(imagePath)
       .then(function (buffer) {
         image.uri = 'data:' + mime.getType(extension) + ';base64,' + buffer.toString('base64')
       })
