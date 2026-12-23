@@ -70,10 +70,34 @@ class SRSTranslator {
    * @private
    */
   _getProjection (name) {
-    if (!this.projections[name]) {
-      throw new Error(`Unknown projection name: "${name}".\nSee https://github.com/njam/citygml-to-3dtiles#option-srsprojections for details.`)
+    if (this.projections[name]) {
+      return this.projections[name]
     }
-    return this.projections[name]
+    let epsgCode = SRSTranslator._extractEpsgCode(name)
+    if (epsgCode && this.projections[epsgCode]) {
+      return this.projections[epsgCode]
+    }
+    throw new Error(`Unknown projection name: "${name}".\nSee https://github.com/njam/citygml-to-3dtiles#option-srsprojections for details.`)
+  }
+
+  /**
+   * Extract a normalized "EPSG:<code>" identifier from OGC URN/URI CRS names,
+   * including compound CRS names (taking the first / horizontal EPSG code).
+   *
+   * @param {String} name
+   * @returns {String|null}
+   * @private
+   */
+  static _extractEpsgCode (name) {
+    if (typeof name !== 'string') {
+      return null
+    }
+    let match =
+      name.match(/\bEPSG:[^:,/]*:(\d+)\b/i) ||
+      name.match(/\/EPSG\/[^/]*\/(\d+)\b/i) ||
+      name.match(/\/epsg\.xml#(\d+)\b/i) ||
+      name.match(/^EPSG:(\d+)$/i)
+    return match ? `EPSG:${match[1]}` : null
   }
 
   /**
